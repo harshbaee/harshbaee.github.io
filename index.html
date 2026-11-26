@@ -1,0 +1,254 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Harsh Prajapati · Machine learning and computer vision</title>
+<meta name="description" content="Harsh Prajapati, junior machine learning engineer in Paris. I train models that find things in images, then test them until I know where they go wrong.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%225%22 y=%225%22 width=%2222%22 height=%2222%22 fill=%22none%22 stroke=%22%23C9502F%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223.5%22 fill=%22%23141619%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script>try { if (localStorage.getItem("hp-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Dark mode"></button>
+<main id="main">
+
+  <header class="hero wrap">
+    <div class="hero-text">
+      <h1 id="name">Harsh Prajapati</h1>
+      <p class="lead">I'm a junior machine learning engineer in Paris. I train models that find things in images, then test them until I know where they go wrong.</p>
+      <p class="lead muted">Looking for a junior role in Europe.</p>
+      <nav class="links" aria-label="Links">
+        <a class="btn" href="#work">See the work</a>
+        <a href="#contact">Email</a>
+        <a href="https://github.com/harshbaee">GitHub</a>
+        <a href="https://www.linkedin.com/in/harsh2783">LinkedIn</a>
+      </nav>
+    </div>
+    <figure class="cam">
+      <div class="cam-view">
+        <div class="cam-feed" id="cam-feed" aria-hidden="true"></div>
+        <canvas class="cam-pose" id="pose" aria-hidden="true"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+      <div class="readout">
+        <p class="ro-head"><span>Model output</span><b class="ro-pose">standing</b></p>
+        <dl class="ro-list"></dl>
+      </div>
+      <ol class="poses" aria-label="Pick a pose"></ol>
+      <figcaption>A pose skeleton, drawn the way a keypoint model outputs one. It goes through every pose; pick one and it stays on it.</figcaption>
+    </figure>
+  </header>
+
+  <section class="work-intro wrap" id="work">
+    <h2 class="reveal">Work</h2>
+    <p class="reveal">Six projects. In five of them I put two models side by side and kept the one that did better.</p>
+  </section>
+
+  <article class="proj ppe">
+    <div class="wrap ppe-grid">
+      <div class="ppe-text reveal">
+        <h3>Safety monitoring at L&amp;T</h3>
+        <p class="meta">Machine learning internship and B.Tech final project · L&amp;T Hydrocarbon Engineering, Vadodara, India · Jan–Apr 2025</p>
+        <p>The sites already had CCTV, but safety officers checked the footage by hand. The project turned those cameras into a system that checks safety by itself, raises an alert and logs each problem for the safety team.</p>
+        <p>My part was labelling the images, training the detection models and testing them. I trained YOLOv8 and YOLOv10 on about 10,000 photos to spot safety gear (PPE): helmets, vests, gloves, and harnesses with their hooks. The same cameras also tracked trucks and worked out their speed, counted pipes, and watched how workers and machines were doing.</p>
+      </div>
+      <div class="ppe-media">
+        <div class="ppe-shots">
+        <figure class="reveal" data-track="harness_with_hook 0.94">
+        <img src="img/lt_harness.webp" alt="Workers on scaffolding, each boxed as harness_with_hook with scores from 0.92 to 0.95" width="902" height="641">
+        <figcaption>Harness check: each worker boxed as harness_with_hook, with the model's score.</figcaption>
+        </figure>
+        <figure class="reveal" data-track="truck 0.91">
+        <img src="img/lt_trucks.webp" alt="Two trucks in a site yard, each in a box with an ID, a trail of where it went and an estimated speed" width="1164" height="651" loading="lazy">
+        <figcaption>Trucks on the same site: each one tracked with an ID, a trail and an estimated speed.</figcaption>
+        </figure>
+        </div>
+        <div class="ppe-tests reveal">
+        <p class="note">How it held up on real site footage</p>
+        <dl>
+        <div><dt>Clear view</dt><dd>95%</dd></div>
+        <div><dt>Many workers</dt><dd>90%</dd></div>
+        <div><dt>Workers moving</dt><dd>88%</dd></div>
+        <div><dt>Low light</dt><dd>87%</dd></div>
+        <div><dt>Gear partly hidden</dt><dd>82%</dd></div>
+        </dl>
+        </div>
+        <div class="ppe-after reveal">
+          <p class="result">A reported accuracy of <strong>97.5%</strong>, at 30 to 50 frames a second on one RTX 3060 graphics card.</p>
+          <p>Then I went through the mistakes one kind of gear at a time: what each model found, mixed up or missed. It struggled in low light and when machinery hid the gear, so the next step was more examples of both in the training data.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj nutri" id="nutri">
+    <div class="wrap nutri-grid">
+      <div class="nutri-text">
+        <h3>NutriMind AI</h3>
+        <p class="meta">Personal project · 2026 · FastAPI, PostgreSQL, React · still being built</p>
+        <p>An app for eating well on a budget. It answers "which foods give me the most protein per euro?", not just "how many calories did I eat?". I built the server, the predictions and the meal planner.</p>
+        <p>For each user it tries a few ways to guess next week's calories (a simple average, a weekday pattern, a trend) and keeps the one that did best on their own past weeks.</p>
+        <p class="result"><strong>18% smaller mistakes</strong> than my first version, tested on 400 made-up users.</p>
+        <a class="link" href="https://github.com/harshbaee/nutrimind-ai">Code on GitHub</a>
+      </div>
+      <figure class="app">
+        <div class="app-frame" data-track="app screen 0.97">
+          <img src="img/nutri_today.webp" alt="NutriMind's Today screen: protein and budget left for the day" width="1440" height="900">
+          <img src="img/nutri_plan.webp" alt="NutriMind's Plan screen: targets for calories, protein and budget" width="1440" height="900" loading="lazy">
+          <img src="img/nutri_pantry.webp" alt="NutriMind's Pantry screen: foods ranked by protein per euro" width="1440" height="900" loading="lazy">
+          <img src="img/nutri_progress.webp" alt="NutriMind's Progress screen: spending and protein per day" width="1440" height="900" loading="lazy">
+        </div>
+        <figcaption><ol class="app-steps" aria-label="App screens">
+          <li><button type="button">Today</button></li><li><button type="button">Plan</button></li>
+          <li><button type="button">Pantry</button></li><li><button type="button">Progress</button></li>
+        </ol></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="proj thesis wrap">
+    <div class="thesis-head reveal">
+      <h3>pix2pix against CycleGAN</h3>
+      <p class="meta">Master's thesis · CY Tech · 2026 · supervised by Prof. Houcine Senoussi</p>
+    </div>
+    <div class="thesis-grid">
+      <figure class="gen reveal">
+        <div class="gen-stage" data-track="car 0.93" role="img" aria-label="A test car shown as its outline, then as drawn by pix2pix and by CycleGAN, then the real photo">
+          <img src="img/car0_edges.webp" alt="" width="256" height="256">
+          <img src="img/car0_pix2pix.webp" alt="" width="256" height="256">
+          <img src="img/car0_cyclegan.webp" alt="" width="256" height="256">
+          <img src="img/car0_real.webp" alt="" width="256" height="256">
+        </div>
+        <div class="gen-rail">
+          <div class="gen-track"><button type="button" class="gen-knob" role="slider" aria-label="From the outline to the real photo" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="Outline"></button></div>
+          <ol class="gen-stops">
+            <li><button type="button">Outline</button></li><li><button type="button">pix2pix</button></li>
+            <li><button type="button">CycleGAN</button></li><li><button type="button">Real photo</button></li>
+          </ol>
+        </div>
+        <div class="gen-cars" role="group" aria-label="Pick a test car">
+          <button type="button" aria-pressed="true"><img src="img/car0_real.webp" alt="Test car 1" width="256" height="256"></button>
+          <button type="button" aria-pressed="false"><img src="img/car1_real.webp" alt="Test car 2" width="256" height="256"></button>
+          <button type="button" aria-pressed="false"><img src="img/car2_real.webp" alt="Test car 3" width="256" height="256"></button>
+          <button type="button" aria-pressed="false"><img src="img/car3_real.webp" alt="Test car 4" width="256" height="256"></button>
+        </div>
+      </figure>
+      <div class="thesis-text reveal">
+        <p>Both models turn a car's outline into a photo. pix2pix learns from matching pairs of outline and photo; CycleGAN learns without them. I trained both in PyTorch on 3,456 cars and tested them on 465.</p>
+        <p class="result">CycleGAN's cars look more real overall: a realism score of <strong>59.2</strong> against 67.7 (lower is better). pix2pix stays closer to the real car. Neither wins at both.</p>
+        <p class="note">Drag the dot to go from the outline to the real photo. These four cars are the first, the last and two evenly spaced ones in the test list, not the best-looking ones.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj driver wrap">
+    <div class="driver-head reveal">
+      <div>
+        <h3>Driver monitoring</h3>
+        <p class="meta">Computer vision project · YOLOv8n against YOLOv9t · 9,884 images</p>
+      </div>
+      <div>
+        <p>Models that watch a driver for five things: open eyes, closed eyes, cigarettes, phones and seatbelts.</p>
+        <p class="result">YOLOv9t found them best: a detection score of <strong>91.78%</strong> (mAP@50) on test images it had never seen.</p>
+        <a class="link" href="https://github.com/harshbaee/Driver_monitoring_yolo">Code on GitHub</a>
+      </div>
+    </div>
+    <figure class="wipe reveal">
+      <div class="wipe-view" data-track="person 0.91" style="--x: 50%">
+        <div class="wipe-a" role="img" aria-label="YOLOv8's detections on a night-time frame: open eyes and the seatbelt"></div>
+        <div class="wipe-b" role="img" aria-label="YOLOv9's detections on the same frame"></div>
+        <button type="button" class="wipe-handle" role="slider" aria-label="Move the line between YOLOv8 and YOLOv9" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+      </div>
+      <figcaption>The same night-time frame. Left of the line: YOLOv8. Right: YOLOv9. Drag the line.</figcaption>
+    </figure>
+  </article>
+
+  <article class="proj spark wrap">
+    <figure class="spark-chart reveal" id="spark-chart" data-track="bar chart 0.96" role="img" aria-label="Average fine dust (PM2.5) in micrograms per cubic metre: 50.2 at rush hour against 34.8 the rest of the day, 46.9 at the six worst stations against 37.6 at the others, 59.6 on marathon days against 37.7 on days with no event">
+      <figcaption>Average fine dust (PM2.5, µg/m³), made-up data</figcaption>
+    </figure>
+    <div class="spark-text reveal">
+      <h3>Air pollution with Spark</h3>
+      <p class="meta">University project · Scala and Apache Spark · 500,000 made-up readings from 50 metro stations</p>
+      <p>Five Spark programs: one cleans the readings, one studies them, one predicts fine dust (PM2.5), one links stations that behave alike, and one replays the data as if it were live.</p>
+      <p>For the predictions I tried Random Forest against GBT, trained on January to October and tested on November and December. Random Forest won by a little.</p>
+      <p class="result">A score of <strong>0.759</strong> out of 1 (R²) on the two months it had never seen.</p>
+      <p class="note">Its weak spot: both models pull their guesses towards the average, so very clean days get guessed as ordinary ones.</p>
+      <a class="link" href="https://github.com/harshbaee/Pollution_Realistic">Code on GitHub</a>
+    </div>
+  </article>
+
+  <article class="proj hotel wrap">
+    <div class="hotel-head reveal">
+      <div>
+        <h3>A year of a hotel's data</h3>
+        <p class="meta">Data analyst internship · revenue management · a family-run hotel in France · Jun–Nov 2026 · grade 19.5/20</p>
+      </div>
+      <div>
+        <p>I pulled 1.28 million records out of the hotel's booking system with Python, cleaned and checked them, then built the Power BI report its managers use: ten pages on rooms, bookings, the restaurant, income and costs.</p>
+        <p class="result"><strong>95%</strong> of the year's estimated profit came from June to September.</p>
+        <p class="more"><a class="link" href="https://harshbaee.github.io/hotel-analysis-preview/showcase/">Open the 3D showcase</a><a class="link" href="https://harshbaee.github.io/hotel-analysis-preview/">Open the live preview</a></p>
+      </div>
+    </div>
+    <figure class="showcase reveal" data-track="3D showcase 0.97">
+      <div class="showcase-stage">
+        <div class="showcase-wheel" id="hotel-wheel"></div>
+        <div class="showcase-word" id="hotel-word"></div>
+      </div>
+      <figcaption>From the project's 3D showcase: the mill wheel, where each paddle is a month and the longer it is, the fuller the hotel, under the liquid-glass title. Click a paddle to turn it to the top.</figcaption>
+    </figure>
+  </article>
+
+  <section class="skills wrap" id="skills" aria-labelledby="skills-title">
+    <div class="orbit-side reveal"><div class="orbits-3d" id="orbits" data-track="planets 0.88"></div></div>
+    <div class="skills-text">
+      <h2 class="reveal" id="skills-title">Skills</h2>
+      <p class="reveal">Each planet is a skill. The bigger it is, the more of my projects used it, and its moons are those projects. Pick a planet or a name.</p>
+      <p class="skill-reading reveal" id="skill-reading" aria-live="polite"></p>
+      <div class="skill-groups reveal" id="skill-groups"></div>
+      <p class="note reveal"><b>Also:</b> TensorFlow, OpenCV, scikit-learn, CUDA, Git, Jupyter and Linux.</p>
+    </div>
+  </section>
+
+  <section class="path wrap" id="path" aria-labelledby="path-title">
+    <h2 class="reveal" id="path-title">Experience and education</h2>
+    <ol class="stream">
+      <li class="reveal"><span class="when">2026</span><div><strong>Data Analyst Intern, Revenue Management</strong> · a family-run hotel, France · Jun–Nov 2026<p>Got the data ready in Python, built the Power BI report and checked the data was right. I also helped build a seven-page dashboard website. Grade: 19.5/20.</p></div></li>
+      <li class="reveal"><span class="when">2025–26</span><div><strong>Master's, Data Mining and Optimisation Architecture</strong> · CY Tech, CY Cergy Paris Université<p>Reporting, data mining, big data with Scala and Spark, NoSQL databases and optimisation. Thesis: making car images, pix2pix against CycleGAN.</p></div></li>
+      <li class="reveal"><span class="when">2025</span><div><strong>Machine Learning Intern, Computer Vision</strong> · L&amp;T Hydrocarbon Engineering, Vadodara, India · Jan–Apr 2025<p>Trained YOLOv8 and YOLOv10 to spot safety gear (PPE) in about 10,000 images, with 97.5% reported accuracy, and studied where they went wrong.</p></div></li>
+      <li class="reveal"><span class="when">2021–25</span><div><strong>B.Tech, Computer Science and Engineering</strong> · Parul University, India<p>Specialisation in AI and machine learning.</p></div></li>
+      <li class="reveal"><span class="when">Languages</span><div><strong>English C2 · French A2 · Hindi and Gujarati native</strong></div></li>
+    </ol>
+  </section>
+
+  <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <div class="contact-bg" id="contact-bg" aria-hidden="true"></div>
+    <h2 class="reveal" id="contact-title">Contact</h2>
+    <div class="reveal">
+      <p>I'm looking for a junior machine learning or computer vision role in Europe. Email is the quickest way to reach me.</p>
+      <p class="email"><a href="mailto:harshprajapati2783@gmail.com" data-track="email 0.99">harshprajapati2783@gmail.com</a></p>
+      <div class="links">
+        <span class="glow" data-glow="copy"><button type="button" class="btn" id="copy-email">Copy email</button></span>
+        <a href="https://www.linkedin.com/in/harsh2783">LinkedIn</a>
+        <a href="https://github.com/harshbaee">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="tracker" aria-hidden="true"><span></span></div>
+</main>
+<footer class="foot wrap"><p>© 2026 Harsh Prajapati</p></footer>
+<script src="gsap-public/minified/gsap.min.js"></script>
+<script src="gsap-public/minified/ScrollTrigger.min.js"></script>
+<script src="gsap-public/minified/Draggable.min.js"></script>
+<script src="gsap-public/minified/SplitText.min.js"></script>
+<script src="gsap-public/minified/ScrambleTextPlugin.min.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/pose.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

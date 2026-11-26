@@ -1,0 +1,14 @@
+# Only what the site loads goes to GitHub.
+__MACOSX/
+.DS_Store
+preview_light.png
+
+# From the GSAP package, keep just the five files the page uses.
+gsap-public/*
+!gsap-public/minified/
+gsap-public/minified/*
+!gsap-public/minified/gsap.min.js
+!gsap-public/minified/ScrollTrigger.min.js
+!gsap-public/minified/Draggable.min.js
+!gsap-public/minified/SplitText.min.js
+!gsap-public/minified/ScrambleTextPlugin.min.js
