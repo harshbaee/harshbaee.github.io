@@ -89,13 +89,18 @@ figure { margin: 0; }
 .work-intro p { font-size: 26px; line-height: 1.4; max-width: 30ch; }
 .proj { padding: 40px 0 140px; border-top: 1px solid var(--line); }
 /* L&T: two site-camera frames side by side, sized so their heights match (902×641 and 1164×651). */
-.ppe-tests { margin-top: 22px; }
-.ppe-tests .note { margin-bottom: 10px; }
-.ppe-tests dl { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ppe-tests dl > div { padding: 16px 0 18px; }
-.ppe-tests dl > div + div { padding-left: 14px; border-left: 1px solid var(--line); }
-.ppe-tests dt { color: var(--muted); font-size: 14px; }
-.ppe-tests dd { margin: 4px 0 0; font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.tests { margin-top: 22px; }
+.tests .note { margin-bottom: 10px; }
+.tests dl { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* Results rows (L&T tests, NutriMind models): labels on top, values lined up at the bottom even when a label wraps. */
+.tests dl > div { padding: 16px 0 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.tests .base { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.nutri .tests { margin-top: 18px; }
+.nutri .tests dd { font-size: 28px; }
+.nutri .tests .note:last-child { margin: 10px 0 0; font-size: 13px; }
+.tests dl > div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.tests dt { color: var(--muted); font-size: 14px; }
+.tests dd { margin: 4px 0 0; font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
 /* Under the L&T pictures: the headline result and what went wrong, side by side. */
 .ppe-after { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 22px; }
 .ppe-shots { display: grid; grid-template-columns: 1.407fr 1.788fr; gap: 20px; }

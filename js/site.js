@@ -178,7 +178,7 @@
   show(0);
   appSteps.forEach((s, k) => $("button", s).addEventListener("click", () => show(k)));
   if (!reduced) ScrollTrigger.create({ trigger: ".nutri", start: "top top", end: () => "+=" + innerHeight * 2, pin: true,
-    onUpdate: (st) => show(Math.min(3, Math.floor(st.progress * 4))) });
+    onUpdate: (st) => show(Math.min(shots.length - 1, Math.floor(st.progress * shots.length))) });
 
   // Thesis: one slider from the outline (0) through pix2pix and CycleGAN to the real photo (3); pictures cross-fade between stops.
   const stage = $$(".gen-stage img"), knob = $(".gen-knob"), track = $(".gen-track"), stops = $$(".gen-stops li");
@@ -235,7 +235,7 @@
   if (!reduced) {
     // Headings and the big numbers decode as they scroll in. Triggers inside the pinned NutriMind section need to know it.
     const pinnedIn = (el) => (el.closest(".nutri") ? ".nutri" : undefined);
-    $$(".proj h3, main section h2, .result strong, .ppe-tests dd").forEach((el) => {
+    $$(".proj h3, main section h2, .result strong, .tests dd").forEach((el) => {
       const text = el.textContent;
       ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, pinnedContainer: pinnedIn(el),
         onEnter: () => gsap.to(el, { duration: 1.1, scrambleText: { text, chars: /[0-9]/.test(text) ? "0123456789" : "lowerCase", speed: .6, revealDelay: .25 } }) });
