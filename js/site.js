@@ -11,7 +11,7 @@
   // Skills, from the CVs. The number is how many projects on this page use the skill; it sets the planet's size and its moons.
   const GROUPS = [
     { name: "Vision and machine learning", colour: "#E58C7A", skills: [
-      ["PyTorch", 2, "Built and trained the two image models in my thesis; trained YOLO models."],
+      ["PyTorch", 3, "The two image models in my thesis, YOLO detectors, and NutriMind's own models: the meal-photo pair, the food search and the coach."],
       ["YOLO", 2, "Spotting safety gear (97.5% accuracy) and watching drivers."],
       ["Model testing", 4, "Checking how good a model really is and where it fails: safety gear, driver monitoring, my thesis and NutriMind AI."],
       ["Optimisation", 1, "Meal plans that fit a budget and still hit calorie and protein goals, in NutriMind AI."]] },

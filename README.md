@@ -7,7 +7,7 @@ Junior machine learning engineer in Paris. I train models that find things in im
 ## Projects on the page
 
 - **Safety monitoring at L&T**: YOLO models that check safety gear on site cameras, from my machine learning internship.
-- **NutriMind AI**: an app for eating well on a budget, with per-user calorie forecasts and a meal planner. Code: [nutrimind-ai](https://github.com/harshbaee/nutrimind-ai)
+- **NutriMind AI**: an app for eating well on a budget, with three models I trained myself: meal photos (94% right dish first), food search and a coach. Code: [nutrimind-ai](https://github.com/harshbaee/nutrimind-ai)
 - **pix2pix against CycleGAN**: my master's thesis on turning car outlines into photos.
 - **Driver monitoring**: YOLOv8 against YOLOv9 on a driver camera. Code: [Driver_monitoring_yolo](https://github.com/harshbaee/Driver_monitoring_yolo)
 - **Air pollution with Spark**: cleaning, studying and predicting 500,000 readings with Scala and Spark. Code: [Pollution_Realistic](https://github.com/harshbaee/Pollution_Realistic)
