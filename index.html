@@ -89,9 +89,10 @@
     <div class="wrap nutri-grid">
       <div class="nutri-text">
         <h3>NutriMind AI</h3>
-        <p class="meta">Personal project · 2026 · FastAPI, PostgreSQL, React, PyTorch · still being built</p>
-        <p>An app for eating well on a budget. It answers "which foods give me the most protein per euro?", not just "how many calories did I eat?", and plans real dishes inside your budget from real shop prices.</p>
-        <p>Its smart parts are three models I trained myself on a 4 GB laptop graphics card, and they run on an ordinary laptop processor. A photo model names the meal (EfficientNet-B0 answers first; DINOv2 checks the photos it is unsure about). A search model finds the right food among 33,723. A small language model, Qwen2.5 tuned with LoRA, answers questions from your own numbers and shows its sources.</p>
+        <p class="meta">Personal project · 2026 · FastAPI, PostgreSQL, React, PyTorch, OpenAI GPT · still being built</p>
+        <p>An app for eating well on a budget. It answers "which foods give me the most protein per euro?", not just "how many calories did I eat?", and plans a day or a week of real dishes inside your budget from real shop prices.</p>
+        <p>Three models I trained myself on a 4 GB laptop graphics card run on an ordinary laptop processor. A photo model names the meal (EfficientNet-B0 first; DINOv2 checks the photos it is unsure about). A search model finds the food among 33,723. Qwen2.5, tuned with LoRA, answers from your own numbers and shows its sources.</p>
+        <p>For now, OpenAI's GPT answers questions and plans the week from your own data, and code checks every plan. It's temporary, until my own model scores as well on held-out questions. I test the app as different people, from a vegan student to a German shopper, and fix what breaks.</p>
         <p class="more"><a class="link" href="https://harshbaee.github.io/nutrimind-ai-showcase/">Open the preview</a><a class="link" href="https://github.com/harshbaee/nutrimind-ai-showcase">See it on GitHub</a></p>
       </div>
       <figure class="app">
