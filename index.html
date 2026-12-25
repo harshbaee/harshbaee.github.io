@@ -90,7 +90,7 @@
       <div class="nutri-text">
         <h3>NutriMind AI</h3>
         <p class="meta">Personal project · 2026 · FastAPI, PostgreSQL, React, PyTorch, OpenAI GPT · still being built</p>
-        <p>An app for eating well on a budget. It answers "which foods give me the most protein per euro?", not just "how many calories did I eat?", and plans a day or a week of real dishes inside your budget from real shop prices.</p>
+        <p>An app for eating well on a budget. It answers "which foods give me the most protein per euro?", not just "how many calories did I eat?", and plans a day or a week of real dishes inside your budget from real shop prices. It draws a picture of every meal from the foods in it.</p>
         <p>Three models I trained myself on a 4 GB laptop graphics card run on an ordinary laptop processor. A photo model names the meal (EfficientNet-B0 first; DINOv2 checks the photos it is unsure about). A search model finds the food among 33,723. Qwen2.5, tuned with LoRA, answers from your own numbers and shows its sources.</p>
         <p>For now, OpenAI's GPT answers questions and plans the week from your own data, and code checks every plan. It's temporary, until my own model scores as well on held-out questions. I test the app as different people, from a vegan student to a German shopper, and fix what breaks.</p>
         <p class="more"><a class="link" href="https://harshbaee.github.io/nutrimind-ai-showcase/">Open the preview</a><a class="link" href="https://github.com/harshbaee/nutrimind-ai-showcase">See it on GitHub</a></p>
@@ -100,8 +100,8 @@
           <img src="img/nutri_preview.webp" alt="NutriMind's preview page: a rice bowl with fried tofu, edamame and avocado, and under it, Same protein. Smaller bill." width="1440" height="900">
           <img src="img/nutri_today.webp" alt="NutriMind's Today screen: 36 g of protein to go and 4.35 euros left, the planned dinner ready to log, and the day's receipt" width="1440" height="900" loading="lazy">
           <img src="img/nutri_photo.webp" alt="NutriMind's meal photo: the photo model says falafel, 91% likely, then takoyaki and beignets" width="1440" height="900" loading="lazy">
-          <img src="img/nutri_plan.webp" alt="NutriMind's Plan screen: a week of dishes for 30.54 euros, inside the 42-euro budget" width="1440" height="900" loading="lazy">
-          <img src="img/nutri_pantry.webp" alt="NutriMind's Pantry screen: a sample pantry ranked by protein per euro" width="1440" height="900" loading="lazy">
+          <img src="img/nutri_plan.webp" alt="NutriMind's Plan screen: a week of dishes for 30.76 euros, inside the 42-euro budget" width="1440" height="900" loading="lazy">
+          <img src="img/nutri_pantry.webp" alt="NutriMind's Pantry screen: a sample pantry ranked by protein per euro, with a drawn picture of each food" width="1440" height="900" loading="lazy">
         </div>
         <figcaption><ol class="app-steps" aria-label="App screens">
           <li><button type="button">Preview</button></li><li><button type="button">Today</button></li><li><button type="button">Meal photo</button></li>
